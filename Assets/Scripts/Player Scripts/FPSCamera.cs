@@ -32,8 +32,19 @@ public class FPSCamera : MonoBehaviour
             mouse = InputManager.Instance.playerInput.Player.Look.ReadValue<Vector2>();
         }
 
-        float mouseX = mouse.x * senstivity * Time.deltaTime;
-        float mouseY = mouse.y * senstivity * Time.deltaTime;
+        float mouseX;
+        float mouseY;
+
+        if (Application.isMobilePlatform)
+        {
+            mouseX = mouse.x * senstivity * Time.deltaTime;
+            mouseY = mouse.y * senstivity * Time.deltaTime;
+        }
+        else
+        {
+            mouseX = mouse.x * senstivity * Time.deltaTime;
+            mouseY = mouse.y * senstivity * Time.deltaTime;
+        }
 
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -yClamp, yClamp);
