@@ -101,4 +101,9 @@ public class InputManager : MonoBehaviour
     {
         weaponManager.NextWeapon();
     }
+
+    public void LookInput()
+    {
+
+    }
 }
