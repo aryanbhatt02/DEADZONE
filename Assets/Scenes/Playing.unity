@@ -74856,7 +74856,7 @@ Transform:
   m_GameObject: {fileID: 2754458071847154289}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.9990483, z: -0, w: -0.043619405}
-  m_LocalPosition: {x: -0.01, y: -0.02, z: -0.05}
+  m_LocalPosition: {x: -0.01, y: -0.02, z: -0.07}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -76919,7 +76919,7 @@ MonoBehaviour:
   weaponDamage: 50
   muzzleFlash: {fileID: 1161263533}
   source: {fileID: 441038709}
-  shootSound: {fileID: 8300000, guid: c103082d0124abf49a753b8098887044, type: 3}
+  shootSound: {fileID: 8300000, guid: 2203773368e4340d98c114f55c2dd7fd, type: 3}
   magIn: {fileID: 8300000, guid: 3ba51b9aaa8a57e45ac88f7da95fb9d7, type: 3}
   magOut: {fileID: 8300000, guid: 3a95df486bae0154a831be22b818ea15, type: 3}
   playerCamera: {fileID: 963194228}
