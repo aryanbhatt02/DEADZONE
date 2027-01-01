@@ -268,6 +268,7 @@ MonoBehaviour:
   hitEffect: {fileID: 304571932532508399, guid: 241ac9bbbf5fe24489f33f8c8dd906b1, type: 3}
   normalHitEffect: {fileID: 100002, guid: 99c73c92ac40473459640b165473206f, type: 3}
   playerController: {fileID: 1776749265}
+  cameraEffects: {fileID: 0}
   shootingMask:
     serializedVersion: 2
     m_Bits: 1
@@ -19464,6 +19465,7 @@ MonoBehaviour:
   hitEffect: {fileID: 304571932532508399, guid: 241ac9bbbf5fe24489f33f8c8dd906b1, type: 3}
   normalHitEffect: {fileID: 100002, guid: 99c73c92ac40473459640b165473206f, type: 3}
   playerController: {fileID: 1776749265}
+  cameraEffects: {fileID: 0}
   shootingMask:
     serializedVersion: 2
     m_Bits: 1
@@ -30103,6 +30105,7 @@ GameObject:
   - component: {fileID: 963194227}
   - component: {fileID: 963194226}
   - component: {fileID: 963194229}
+  - component: {fileID: 963194231}
   - component: {fileID: 963194230}
   m_Layer: 3
   m_Name: Main Camera
@@ -30178,13 +30181,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 207246611}
-  m_Father: {fileID: 1776749267}
+  m_Father: {fileID: 1819582296}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &963194229
 MonoBehaviour:
@@ -30193,7 +30196,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e2e07035d69653d4aa10b684c6657c64, type: 3}
   m_Name: 
@@ -30245,6 +30248,26 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &963194231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963194225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a10bcc1eab5f3f1438c283a5a46c6223, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraEffects
+  player: {fileID: 1776749265}
+  controller: {fileID: 1776749266}
+  walkSpeed: 7
+  walkAmount: 0.02
+  runSpeed: 10
+  runAmount: 0.04
+  recoilAmount: 1
+  recoilRecovery: 7
 --- !u!1 &971384313
 GameObject:
   m_ObjectHideFlags: 0
@@ -33043,8 +33066,6 @@ MonoBehaviour:
   weapons:
   - {fileID: 7493404273006462950}
   - {fileID: 2839901518840228358}
-  - {fileID: 441038708}
-  - {fileID: 4477010}
 --- !u!4 &1155619678
 Transform:
   m_ObjectHideFlags: 0
@@ -50469,7 +50490,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 963194228}
+  - {fileID: 1819582296}
   - {fileID: 208539880}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 19.59, z: 0}
@@ -51540,6 +51561,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819358641}
   m_CullTransparentMesh: 1
+--- !u!1 &1819582295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1819582296}
+  - component: {fileID: 1819582297}
+  m_Layer: 3
+  m_Name: Camera Pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1819582296
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819582295}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 963194228}
+  m_Father: {fileID: 1776749267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1819582297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819582295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e07035d69653d4aa10b684c6657c64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerBody: {fileID: 1776749267}
+  yClamp: 60
+  senstivity: 15
 --- !u!1 &1840574613
 GameObject:
   m_ObjectHideFlags: 0
@@ -75725,7 +75794,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752290532158259659}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75741,7 +75810,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752322098011956839}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75757,7 +75826,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752334577369037953}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75775,7 +75844,7 @@ GameObject:
   - component: {fileID: 2752661195002931859}
   - component: {fileID: 2630821169985588761}
   - component: {fileID: 2664848611985579377}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MuzzleFlashEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75791,7 +75860,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752779181085120761}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75807,7 +75876,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752476625423100553}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger51
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75823,7 +75892,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750868781842073003}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_ForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75839,7 +75908,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752314565628298971}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger4Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75855,7 +75924,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751042931084441627}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger2Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75871,7 +75940,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752699744625482151}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75887,7 +75956,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752333663550532795}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75903,7 +75972,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750920520374878667}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger3Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75919,7 +75988,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750946369162763995}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Spine1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75935,7 +76004,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752559858215096633}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75951,7 +76020,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752696083559093625}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger4Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75967,7 +76036,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750643150839250299}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Clip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75983,7 +76052,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751005708874425603}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75999,7 +76068,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752747310587991595}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76015,7 +76084,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750931200561037017}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76031,7 +76100,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750979247529038275}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76047,7 +76116,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752730472496898857}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76063,7 +76132,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750734169533619763}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76081,7 +76150,7 @@ GameObject:
   - component: {fileID: 2751031435266641729}
   - component: {fileID: 2666036602204196123}
   - component: {fileID: 2665609176149531643}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CartridgeEjectEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76097,7 +76166,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752469553917293713}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76113,7 +76182,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750915622318635485}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76129,7 +76198,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750910889126806931}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76145,7 +76214,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752793590315965135}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger5Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76161,7 +76230,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752642875215604967}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FIRESPOT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76177,7 +76246,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751041383154173085}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76193,7 +76262,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752767932863148433}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger2Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76212,7 +76281,7 @@ GameObject:
   - component: {fileID: 2839901518840228357}
   - component: {fileID: 2839901518840228358}
   - component: {fileID: 2839901518840228359}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pistol
   m_TagString: Weapon
   m_Icon: {fileID: 0}
@@ -76228,7 +76297,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752616176132742813}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76244,7 +76313,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750941587774815401}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76260,7 +76329,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750889312232963909}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76276,7 +76345,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750894266621340617}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76292,7 +76361,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750942104091490103}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_RightShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76308,7 +76377,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750892080910767247}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76324,7 +76393,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752755088859830959}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger42
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76340,7 +76409,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751130810348403953}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76357,7 +76426,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2750600336975177593}
   - component: {fileID: 2870027878130526173}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Semi-Automatic_Pistol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76373,7 +76442,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752517974512920439}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Shoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76389,7 +76458,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751123819466525295}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger1Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76405,7 +76474,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752306828953382979}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76421,7 +76490,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750982858926610867}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76437,7 +76506,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752528506308002451}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76453,7 +76522,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750862720643341819}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger52
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76469,7 +76538,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750883477050150515}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76485,7 +76554,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752708415581808679}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger51
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76501,7 +76570,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752789931088744147}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76517,7 +76586,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752306244544035639}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_RightArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76535,7 +76604,7 @@ GameObject:
   - component: {fileID: 2751135659531759713}
   - component: {fileID: 2665504953855784093}
   - component: {fileID: 2664178917562115293}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Puff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76551,7 +76620,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750590352158045143}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76567,7 +76636,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750596654811928289}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger5Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76583,7 +76652,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752538892374986859}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76599,7 +76668,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752345942910017889}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Slide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76615,7 +76684,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750763125696020919}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger52
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76631,7 +76700,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750666460740139477}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76647,7 +76716,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750935227324193125}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger1Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76663,7 +76732,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750693807451380385}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76679,7 +76748,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2752788049003966933}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger42
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76695,7 +76764,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751034696357903705}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_RightForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76711,7 +76780,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751018769513056161}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger3Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76727,7 +76796,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751004184782876613}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76743,7 +76812,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750593796228654581}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76759,7 +76828,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2751080636736926047}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BSP_rig_HeadTop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76775,7 +76844,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2750940994901826257}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SMOKE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76824,7 +76893,7 @@ MonoBehaviour:
   maxBullets: 500
   weaponDamage: 50
   muzzleFlash: {fileID: 1161263533}
-  source: {fileID: 441038709}
+  source: {fileID: 2839901518840228359}
   shootSound: {fileID: 8300000, guid: c103082d0124abf49a753b8098887044, type: 3}
   magIn: {fileID: 8300000, guid: 3ba51b9aaa8a57e45ac88f7da95fb9d7, type: 3}
   magOut: {fileID: 8300000, guid: 3a95df486bae0154a831be22b818ea15, type: 3}
@@ -76834,6 +76903,7 @@ MonoBehaviour:
   hitEffect: {fileID: 304571932532508399, guid: 241ac9bbbf5fe24489f33f8c8dd906b1, type: 3}
   normalHitEffect: {fileID: 100002, guid: 99c73c92ac40473459640b165473206f, type: 3}
   playerController: {fileID: 1776749265}
+  cameraEffects: {fileID: 963194231}
   shootingMask:
     serializedVersion: 2
     m_Bits: 1
@@ -91621,7 +91691,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489025534894455466}
-  m_LocalEulerAnglesHint: {x: 1.6161755e-21, y: -7.272867e-12, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7488959171573238956
 Transform:
   m_ObjectHideFlags: 0
@@ -91637,7 +91707,7 @@ Transform:
   m_Children:
   - {fileID: 7489717132823857918}
   m_Father: {fileID: 7489215842803442504}
-  m_LocalEulerAnglesHint: {x: -78.156815, y: -17.562363, z: 19.005802}
+  m_LocalEulerAnglesHint: {x: -78.156815, y: -17.562363, z: 19.0058}
 --- !u!4 &7488994427603066404
 Transform:
   m_ObjectHideFlags: 0
@@ -91652,7 +91722,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489207686397067696}
-  m_LocalEulerAnglesHint: {x: 0.0000020336413, y: -0.0000020336413, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7488996960070964588
 Transform:
   m_ObjectHideFlags: 0
@@ -91682,7 +91752,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489025534894455466}
-  m_LocalEulerAnglesHint: {x: 1.6161755e-21, y: -7.272867e-12, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7489013016903825096
 Transform:
   m_ObjectHideFlags: 0
@@ -91698,7 +91768,7 @@ Transform:
   m_Children:
   - {fileID: 7489145649422498406}
   m_Father: {fileID: 7489576988150358960}
-  m_LocalEulerAnglesHint: {x: -63.178562, y: -13.61075, z: 16.61711}
+  m_LocalEulerAnglesHint: {x: -63.178562, y: -13.610749, z: 16.61711}
 --- !u!4 &7489014794034444126
 Transform:
   m_ObjectHideFlags: 0
@@ -91714,7 +91784,7 @@ Transform:
   m_Children:
   - {fileID: 7489657755512085510}
   m_Father: {fileID: 7489695266317803596}
-  m_LocalEulerAnglesHint: {x: -40.42614, y: -7.020765, z: 10.964813}
+  m_LocalEulerAnglesHint: {x: -24.339958, y: -3.655384, z: 9.14412}
 --- !u!4 &7489024797719387872
 Transform:
   m_ObjectHideFlags: 0
@@ -91730,7 +91800,7 @@ Transform:
   m_Children:
   - {fileID: 7489080697887634288}
   m_Father: {fileID: 7489695266317803596}
-  m_LocalEulerAnglesHint: {x: -41.302242, y: -7.3282933, z: 11.054258}
+  m_LocalEulerAnglesHint: {x: -27.946253, y: -4.409581, z: 9.384297}
 --- !u!4 &7489025534894455466
 Transform:
   m_ObjectHideFlags: 0
@@ -91751,7 +91821,7 @@ Transform:
   - {fileID: 7488996960070964588}
   - {fileID: 7489465215799356028}
   m_Father: {fileID: 7489622473983543434}
-  m_LocalEulerAnglesHint: {x: -3.274065, y: -0.0000037278785, z: 0.00005352689}
+  m_LocalEulerAnglesHint: {x: -3.2740643, y: -0.0000023124187, z: 0.00005637132}
 --- !u!4 &7489038862570075578
 Transform:
   m_ObjectHideFlags: 0
@@ -91767,7 +91837,7 @@ Transform:
   m_Children:
   - {fileID: 7489100539837764500}
   m_Father: {fileID: 7489622473983543434}
-  m_LocalEulerAnglesHint: {x: -62.547146, y: 90.358795, z: -179.90543}
+  m_LocalEulerAnglesHint: {x: -57.827717, y: -90.058586, z: 3.7175536}
 --- !u!4 &7489051647950583236
 Transform:
   m_ObjectHideFlags: 0
@@ -91783,7 +91853,7 @@ Transform:
   m_Children:
   - {fileID: 7489616859409150120}
   m_Father: {fileID: 7489657755512085510}
-  m_LocalEulerAnglesHint: {x: 0.000000099652866, y: -0.001031184, z: 0.004645647}
+  m_LocalEulerAnglesHint: {x: -47.035206, y: -0.006016506, z: 0.0068162116}
 --- !u!4 &7489065141903690498
 Transform:
   m_ObjectHideFlags: 0
@@ -91830,7 +91900,7 @@ Transform:
   m_Children:
   - {fileID: 7489859653528164918}
   m_Father: {fileID: 7489024797719387872}
-  m_LocalEulerAnglesHint: {x: -53.366524, y: -0.19876139, z: 0.2464706}
+  m_LocalEulerAnglesHint: {x: -72.36121, y: -0.4635118, z: 0.48535246}
 --- !u!4 &7489100539837764500
 Transform:
   m_ObjectHideFlags: 0
@@ -91846,7 +91916,7 @@ Transform:
   m_Children:
   - {fileID: 7489331419691885852}
   m_Father: {fileID: 7489038862570075578}
-  m_LocalEulerAnglesHint: {x: -9.905512, y: 178.8567, z: -69.29583}
+  m_LocalEulerAnglesHint: {x: -28.852116, y: 160.78262, z: -75.26547}
 --- !u!4 &7489104634459612222
 Transform:
   m_ObjectHideFlags: 0
@@ -91862,7 +91932,7 @@ Transform:
   m_Children:
   - {fileID: 7489977874198261434}
   m_Father: {fileID: 7489576988150358960}
-  m_LocalEulerAnglesHint: {x: -22.435856, y: 1.916954, z: 1.3509341}
+  m_LocalEulerAnglesHint: {x: 28.805185, y: -3.361209, z: -7.543994}
 --- !u!4 &7489145649422498406
 Transform:
   m_ObjectHideFlags: 0
@@ -91894,7 +91964,7 @@ Transform:
   m_Children:
   - {fileID: 7489952925833724552}
   m_Father: {fileID: 7489695266317803596}
-  m_LocalEulerAnglesHint: {x: 19.211178, y: -48.574863, z: 32.91316}
+  m_LocalEulerAnglesHint: {x: 0.74172175, y: -51.14734, z: 30.607834}
 --- !u!4 &7489167974611827478
 Transform:
   m_ObjectHideFlags: 0
@@ -91909,7 +91979,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489025534894455466}
-  m_LocalEulerAnglesHint: {x: 1.6161755e-21, y: -7.272867e-12, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7489171758624705356
 Transform:
   m_ObjectHideFlags: 0
@@ -91925,7 +91995,7 @@ Transform:
   m_Children:
   - {fileID: 7489401164521488198}
   m_Father: {fileID: 7489695266317803596}
-  m_LocalEulerAnglesHint: {x: -23.479702, y: -3.6211002, z: 9.037832}
+  m_LocalEulerAnglesHint: {x: -38.634754, y: -6.6778417, z: 19.67415}
 --- !u!4 &7489177746843465680
 Transform:
   m_ObjectHideFlags: 0
@@ -91940,7 +92010,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489179651137969342}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -2.071527e-19}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7489179651137969342
 Transform:
   m_ObjectHideFlags: 0
@@ -91956,7 +92026,7 @@ Transform:
   m_Children:
   - {fileID: 7489177746843465680}
   m_Father: {fileID: 7489712443898378080}
-  m_LocalEulerAnglesHint: {x: 3.2380843e-21, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7489192891750649672
 Transform:
   m_ObjectHideFlags: 0
@@ -91972,7 +92042,7 @@ Transform:
   m_Children:
   - {fileID: 7489066274035283144}
   m_Father: {fileID: 7489576988150358960}
-  m_LocalEulerAnglesHint: {x: -54.278286, y: -16.322277, z: 6.3926945}
+  m_LocalEulerAnglesHint: {x: -54.278286, y: -16.322279, z: 6.392697}
 --- !u!4 &7489207686397067696
 Transform:
   m_ObjectHideFlags: 0
@@ -91988,7 +92058,7 @@ Transform:
   m_Children:
   - {fileID: 7488994427603066404}
   m_Father: {fileID: 7489846472003393704}
-  m_LocalEulerAnglesHint: {x: 0.011025382, y: -0.27973658, z: 57.779007}
+  m_LocalEulerAnglesHint: {x: 0.011017834, y: -0.27978292, z: 91.246284}
 --- !u!4 &7489211451631691014
 Transform:
   m_ObjectHideFlags: 0
@@ -92003,7 +92073,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489925300571478908}
-  m_LocalEulerAnglesHint: {x: 0.00000025420516, y: -7.575904e-15, z: -0.0000020336413}
+  m_LocalEulerAnglesHint: {x: 0, y: -0.00000063160974, z: 0}
 --- !u!4 &7489215842803442504
 Transform:
   m_ObjectHideFlags: 0
@@ -92035,7 +92105,7 @@ Transform:
   m_Children:
   - {fileID: 7489695266317803596}
   m_Father: {fileID: 7489100539837764500}
-  m_LocalEulerAnglesHint: {x: -17.882008, y: -2.4403198, z: -44.399925}
+  m_LocalEulerAnglesHint: {x: -22.666218, y: -20.448359, z: 4.1226196}
 --- !u!4 &7489393806677585738
 Transform:
   m_ObjectHideFlags: 0
@@ -92051,7 +92121,7 @@ Transform:
   m_Children:
   - {fileID: 7489777225283122364}
   m_Father: {fileID: 7489977874198261434}
-  m_LocalEulerAnglesHint: {x: -58.793835, y: 0.1439812, z: -0.16399276}
+  m_LocalEulerAnglesHint: {x: 0.00006557804, y: 0.0037170171, z: -0.0849711}
 --- !u!4 &7489401164521488198
 Transform:
   m_ObjectHideFlags: 0
@@ -92067,7 +92137,7 @@ Transform:
   m_Children:
   - {fileID: 7489513600532259730}
   m_Father: {fileID: 7489171758624705356}
-  m_LocalEulerAnglesHint: {x: -71.457146, y: -0.19079971, z: 0.2034378}
+  m_LocalEulerAnglesHint: {x: -67.839005, y: -0.15675999, z: 0.1715103}
 --- !u!4 &7489465215799356028
 Transform:
   m_ObjectHideFlags: 0
@@ -92098,7 +92168,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489859653528164918}
-  m_LocalEulerAnglesHint: {x: 0.000003050462, y: -0.0000024228939, z: -0.00000065140085}
+  m_LocalEulerAnglesHint: {x: 0.00000063160974, y: 0, z: 0}
 --- !u!4 &7489513600532259730
 Transform:
   m_ObjectHideFlags: 0
@@ -92114,7 +92184,7 @@ Transform:
   m_Children:
   - {fileID: 7489670947537377732}
   m_Father: {fileID: 7489401164521488198}
-  m_LocalEulerAnglesHint: {x: 0.000007191145, y: -0.004183663, z: 0.071800165}
+  m_LocalEulerAnglesHint: {x: -85.92898, y: -1.0130433, z: 1.0114112}
 --- !u!4 &7489557512249336852
 Transform:
   m_ObjectHideFlags: 0
@@ -92129,7 +92199,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489717132823857918}
-  m_LocalEulerAnglesHint: {x: 2.2727713e-14, y: -1.0160081e-21, z: -0.0000030504627}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7489576988150358960
 Transform:
   m_ObjectHideFlags: 0
@@ -92150,7 +92220,7 @@ Transform:
   - {fileID: 7489215842803442504}
   - {fileID: 7489192891750649672}
   m_Father: {fileID: 7489702631693033626}
-  m_LocalEulerAnglesHint: {x: -0.9421575, y: -11.441725, z: 6.640004}
+  m_LocalEulerAnglesHint: {x: -0.94215596, y: -11.441727, z: 6.6400023}
 --- !u!4 &7489596670926167268
 Transform:
   m_ObjectHideFlags: 0
@@ -92166,7 +92236,7 @@ Transform:
   m_Children:
   - {fileID: 7490024074706142770}
   m_Father: {fileID: 7489952925833724552}
-  m_LocalEulerAnglesHint: {x: 4.3356147, y: 15.245293, z: -15.522614}
+  m_LocalEulerAnglesHint: {x: 0.06210852, y: 1.2113919, z: -28.88432}
 --- !u!4 &7489600766229572448
 Transform:
   m_ObjectHideFlags: 0
@@ -92182,7 +92252,7 @@ Transform:
   m_Children:
   - {fileID: 7489866541376701768}
   m_Father: {fileID: 7489894317420573534}
-  m_LocalEulerAnglesHint: {x: -35.276077, y: -0.18767253, z: 0.3087888}
+  m_LocalEulerAnglesHint: {x: -50.652695, y: -0.31678003, z: 0.39755732}
 --- !u!4 &7489616859409150120
 Transform:
   m_ObjectHideFlags: 0
@@ -92217,7 +92287,7 @@ Transform:
   - {fileID: 7489781644616058790}
   - {fileID: 7489657353801661826}
   m_Father: {fileID: 7489815209131884038}
-  m_LocalEulerAnglesHint: {x: 3.4740598, y: -0.10011398, z: -0.002188237}
+  m_LocalEulerAnglesHint: {x: 21.918346, y: -3.5065947, z: 47.977314}
 --- !u!4 &7489657353801661826
 Transform:
   m_ObjectHideFlags: 0
@@ -92248,7 +92318,7 @@ Transform:
   m_Children:
   - {fileID: 7489051647950583236}
   m_Father: {fileID: 7489014794034444126}
-  m_LocalEulerAnglesHint: {x: -72.36179, y: -0.11690069, z: 0.12289658}
+  m_LocalEulerAnglesHint: {x: -85.024956, y: -0.42756727, z: 0.4294021}
 --- !u!4 &7489670947537377732
 Transform:
   m_ObjectHideFlags: 0
@@ -92263,7 +92333,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489513600532259730}
-  m_LocalEulerAnglesHint: {x: 2.2907125e-15, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 7.279377e-15, y: 0, z: 0}
 --- !u!4 &7489695266317803596
 Transform:
   m_ObjectHideFlags: 0
@@ -92283,7 +92353,7 @@ Transform:
   - {fileID: 7489024797719387872}
   - {fileID: 7489014794034444126}
   m_Father: {fileID: 7489331419691885852}
-  m_LocalEulerAnglesHint: {x: -1.6671568, y: 8.328621, z: -30.771196}
+  m_LocalEulerAnglesHint: {x: -1.5848439, y: -4.1766357, z: -8.344286}
 --- !u!4 &7489702631693033626
 Transform:
   m_ObjectHideFlags: 0
@@ -92299,7 +92369,7 @@ Transform:
   m_Children:
   - {fileID: 7489576988150358960}
   m_Father: {fileID: 7490029983039842100}
-  m_LocalEulerAnglesHint: {x: -15.481263, y: 4.944309, z: -21.113604}
+  m_LocalEulerAnglesHint: {x: -15.481263, y: 4.9443083, z: -21.113604}
 --- !u!4 &7489712443898378080
 Transform:
   m_ObjectHideFlags: 0
@@ -92315,7 +92385,7 @@ Transform:
   m_Children:
   - {fileID: 7489179651137969342}
   m_Father: {fileID: 7489622473983543434}
-  m_LocalEulerAnglesHint: {x: -3.2741187, y: -0.0000000030778802, z: -1.1492762e-11}
+  m_LocalEulerAnglesHint: {x: -3.2741208, y: 0, z: 0}
 --- !u!4 &7489717132823857918
 Transform:
   m_ObjectHideFlags: 0
@@ -92331,7 +92401,7 @@ Transform:
   m_Children:
   - {fileID: 7489557512249336852}
   m_Father: {fileID: 7488959171573238956}
-  m_LocalEulerAnglesHint: {x: 0.000056286783, y: 0.00166722, z: 0.010599613}
+  m_LocalEulerAnglesHint: {x: 0.000058243535, y: 0.0016657001, z: 0.010601601}
 --- !u!4 &7489741549486170444
 Transform:
   m_ObjectHideFlags: 0
@@ -92347,7 +92417,7 @@ Transform:
   m_Children:
   - {fileID: 7489894317420573534}
   m_Father: {fileID: 7489695266317803596}
-  m_LocalEulerAnglesHint: {x: -2.8626225, y: 14.818163, z: -18.070522}
+  m_LocalEulerAnglesHint: {x: -17.206387, y: -2.6975188, z: 8.603512}
 --- !u!4 &7489777225283122364
 Transform:
   m_ObjectHideFlags: 0
@@ -92362,7 +92432,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489393806677585738}
-  m_LocalEulerAnglesHint: {x: 0, y: -0.0000012710257, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.00000031580487}
 --- !u!4 &7489781644616058790
 Transform:
   m_ObjectHideFlags: 0
@@ -92378,7 +92448,7 @@ Transform:
   m_Children:
   - {fileID: 7490029983039842100}
   m_Father: {fileID: 7489622473983543434}
-  m_LocalEulerAnglesHint: {x: -62.79135, y: -86.27792, z: -179.88481}
+  m_LocalEulerAnglesHint: {x: -62.79134, y: -86.27792, z: -179.88481}
 --- !u!4 &7489805662706410000
 Transform:
   m_ObjectHideFlags: 0
@@ -92394,7 +92464,7 @@ Transform:
   m_Children:
   - {fileID: 7490016433935104802}
   m_Father: {fileID: 7489025534894455466}
-  m_LocalEulerAnglesHint: {x: 1.6161755e-21, y: -7.272867e-12, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7489815209131884038
 Transform:
   m_ObjectHideFlags: 0
@@ -92426,7 +92496,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489987027483156954}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0.00000031580484, y: -0.00000031580487, z: -0.0000006316096}
 --- !u!4 &7489846472003393704
 Transform:
   m_ObjectHideFlags: 0
@@ -92442,7 +92512,7 @@ Transform:
   m_Children:
   - {fileID: 7489207686397067696}
   m_Father: {fileID: 7489882792495732394}
-  m_LocalEulerAnglesHint: {x: 1.5095308, y: 8.171604, z: -10.440979}
+  m_LocalEulerAnglesHint: {x: 1.5095332, y: 8.171601, z: -10.44098}
 --- !u!4 &7489859653528164918
 Transform:
   m_ObjectHideFlags: 0
@@ -92458,7 +92528,7 @@ Transform:
   m_Children:
   - {fileID: 7489505925028319388}
   m_Father: {fileID: 7489080697887634288}
-  m_LocalEulerAnglesHint: {x: 0.000005330099, y: 0.0020498876, z: -0.10777184}
+  m_LocalEulerAnglesHint: {x: -46.130608, y: 0.11416345, z: -0.15550704}
 --- !u!4 &7489866541376701768
 Transform:
   m_ObjectHideFlags: 0
@@ -92473,7 +92543,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489600766229572448}
-  m_LocalEulerAnglesHint: {x: 0, y: -0.0000010168206, z: 0}
+  m_LocalEulerAnglesHint: {x: -5.882326e-15, y: -0.0000006316099, z: -0.00000039475617}
 --- !u!4 &7489882792495732394
 Transform:
   m_ObjectHideFlags: 0
@@ -92489,7 +92559,7 @@ Transform:
   m_Children:
   - {fileID: 7489846472003393704}
   m_Father: {fileID: 7489576988150358960}
-  m_LocalEulerAnglesHint: {x: -6.564311, y: 65.26724, z: -27.972858}
+  m_LocalEulerAnglesHint: {x: -13.212346, y: 68.89614, z: -28.598846}
 --- !u!4 &7489894317420573534
 Transform:
   m_ObjectHideFlags: 0
@@ -92505,7 +92575,7 @@ Transform:
   m_Children:
   - {fileID: 7489600766229572448}
   m_Father: {fileID: 7489741549486170444}
-  m_LocalEulerAnglesHint: {x: -59.697495, y: 0.09842803, z: -0.9286119}
+  m_LocalEulerAnglesHint: {x: -88.63986, y: -3.9484646, z: 3.954686}
 --- !u!4 &7489898758136343336
 Transform:
   m_ObjectHideFlags: 0
@@ -92520,7 +92590,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489576988150358960}
-  m_LocalEulerAnglesHint: {x: 80.242645, y: 175.5844, z: 80.40634}
+  m_LocalEulerAnglesHint: {x: 80.24268, y: 175.58438, z: 80.40634}
 --- !u!4 &7489925300571478908
 Transform:
   m_ObjectHideFlags: 0
@@ -92536,7 +92606,7 @@ Transform:
   m_Children:
   - {fileID: 7489211451631691014}
   m_Father: {fileID: 7489066274035283144}
-  m_LocalEulerAnglesHint: {x: -0.000013800008, y: 0.008469574, z: 0.09493952}
+  m_LocalEulerAnglesHint: {x: -0.000013417727, y: 0.008469217, z: 0.094939776}
 --- !u!4 &7489951677187479134
 Transform:
   m_ObjectHideFlags: 0
@@ -92567,7 +92637,7 @@ Transform:
   m_Children:
   - {fileID: 7489596670926167268}
   m_Father: {fileID: 7489149754750742112}
-  m_LocalEulerAnglesHint: {x: 11.846508, y: 13.564143, z: 23.875069}
+  m_LocalEulerAnglesHint: {x: -3.5847757, y: 10.5864315, z: 6.5829425}
 --- !u!4 &7489977874198261434
 Transform:
   m_ObjectHideFlags: 0
@@ -92583,7 +92653,7 @@ Transform:
   m_Children:
   - {fileID: 7489393806677585738}
   m_Father: {fileID: 7489104634459612222}
-  m_LocalEulerAnglesHint: {x: -29.643084, y: -0.4254467, z: 1.3354334}
+  m_LocalEulerAnglesHint: {x: -3.4178782, y: 0.16581658, z: 1.1626999}
 --- !u!4 &7489987027483156954
 Transform:
   m_ObjectHideFlags: 0
@@ -92599,7 +92669,7 @@ Transform:
   m_Children:
   - {fileID: 7489817256213622316}
   m_Father: {fileID: 7489145649422498406}
-  m_LocalEulerAnglesHint: {x: 0.000057453453, y: -0.0008607221, z: 0.053110734}
+  m_LocalEulerAnglesHint: {x: 0.00005928464, y: -0.000858046, z: 0.05311267}
 --- !u!4 &7490016433935104802
 Transform:
   m_ObjectHideFlags: 0
@@ -92614,7 +92684,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489805662706410000}
-  m_LocalEulerAnglesHint: {x: -1.3229268e-23, y: -7.272867e-12, z: -1.2412361e-10}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &7490024074706142770
 Transform:
   m_ObjectHideFlags: 0
@@ -92629,7 +92699,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7489596670926167268}
-  m_LocalEulerAnglesHint: {x: -2.9593376e-17, y: -0.00000006355129, z: -0.000000031775645}
+  m_LocalEulerAnglesHint: {x: 0, y: -0.00000003947561, z: 0}
 --- !u!4 &7490029983039842100
 Transform:
   m_ObjectHideFlags: 0
@@ -92645,7 +92715,7 @@ Transform:
   m_Children:
   - {fileID: 7489702631693033626}
   m_Father: {fileID: 7489781644616058790}
-  m_LocalEulerAnglesHint: {x: -68.31885, y: 7.1132445, z: -67.55914}
+  m_LocalEulerAnglesHint: {x: -68.31885, y: 7.113264, z: -67.55915}
 --- !u!1 &7491795658464743872
 GameObject:
   m_ObjectHideFlags: 0
@@ -92655,7 +92725,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489104634459612222}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92673,7 +92743,7 @@ GameObject:
   - component: {fileID: 7488996960070964588}
   - component: {fileID: 7295356227431184512}
   - component: {fileID: 7295106903389902894}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: MuzzleFlashEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92689,7 +92759,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489894317420573534}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92705,7 +92775,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489987027483156954}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92721,7 +92791,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489977874198261434}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92737,7 +92807,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489695266317803596}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Hand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92753,7 +92823,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489670947537377732}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger3Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92769,7 +92839,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489859653528164918}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger42
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92786,7 +92856,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7489951677187479134}
   - component: {fileID: 7356485030757613240}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: Assault_Rifle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92802,7 +92872,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489817256213622316}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger3Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92818,7 +92888,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489100539837764500}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92834,7 +92904,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489622473983543434}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92850,7 +92920,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489777225283122364}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger2Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92866,7 +92936,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489702631693033626}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_RightForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92882,7 +92952,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489177746843465680}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_HeadTop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92898,7 +92968,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489167974611827478}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92914,7 +92984,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489207686397067696}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92930,7 +93000,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7488959171573238956}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92948,7 +93018,7 @@ GameObject:
   - component: {fileID: 7489065141903690498}
   - component: {fileID: 7295511725186775772}
   - component: {fileID: 7294991119365014328}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: Puff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92964,7 +93034,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489846472003393704}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92980,7 +93050,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489712443898378080}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -92996,7 +93066,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489596670926167268}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93012,7 +93082,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489616859409150120}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger5Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93028,7 +93098,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489179651137969342}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93044,7 +93114,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489657353801661826}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_Spine1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93060,7 +93130,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489505925028319388}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger4Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93076,7 +93146,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7488947016693125270}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: SMOKE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93092,7 +93162,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489513600532259730}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93110,7 +93180,7 @@ GameObject:
   - component: {fileID: 7489465215799356028}
   - component: {fileID: 7295564821383525830}
   - component: {fileID: 7295193824227755848}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: CartridgeEjectEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93126,7 +93196,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489066274035283144}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger51
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93142,7 +93212,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489192891750649672}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93158,7 +93228,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489781644616058790}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_RightShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93174,7 +93244,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489051647950583236}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger52
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93190,7 +93260,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489171758624705356}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93206,7 +93276,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489805662706410000}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_Clip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93222,7 +93292,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489025534894455466}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93238,7 +93308,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489600766229572448}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93254,7 +93324,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489866541376701768}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger2Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93270,7 +93340,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489000097411748178}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: FIRESPOT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93286,7 +93356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489401164521488198}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93302,7 +93372,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489925300571478908}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger52
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93318,7 +93388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7490016433935104802}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93334,7 +93404,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489149754750742112}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93350,7 +93420,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489145649422498406}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93366,7 +93436,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489211451631691014}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger5Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93382,7 +93452,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489215842803442504}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93398,7 +93468,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489882792495732394}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93414,7 +93484,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489898758136343336}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_Knife
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93430,7 +93500,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489741549486170444}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93446,7 +93516,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489952925833724552}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93462,7 +93532,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489038862570075578}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Shoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93478,7 +93548,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489014794034444126}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93494,7 +93564,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489080697887634288}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93510,7 +93580,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489393806677585738}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93526,7 +93596,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489331419691885852}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_ForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93542,7 +93612,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7490029983039842100}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_RightArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93558,7 +93628,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7490024074706142770}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger1Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93574,7 +93644,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489013016903825096}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93590,7 +93660,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489576988150358960}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93606,7 +93676,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7488994427603066404}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger1Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93622,7 +93692,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489024797719387872}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93638,7 +93708,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489717132823857918}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger42
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93657,13 +93727,13 @@ GameObject:
   - component: {fileID: 7399301168930653434}
   - component: {fileID: 7493404273006462950}
   - component: {fileID: 7493404273006462949}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: Assault Rifle
   m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!82 &7493404273006462949
 AudioSource:
   m_ObjectHideFlags: 0
@@ -93781,7 +93851,7 @@ MonoBehaviour:
   maxBullets: 1499
   weaponDamage: 25
   muzzleFlash: {fileID: 897014545}
-  source: {fileID: 4477006}
+  source: {fileID: 7493404273006462949}
   shootSound: {fileID: 8300000, guid: 2203773368e4340d98c114f55c2dd7fd, type: 3}
   magIn: {fileID: 8300000, guid: 3ba51b9aaa8a57e45ac88f7da95fb9d7, type: 3}
   magOut: {fileID: 8300000, guid: 3a95df486bae0154a831be22b818ea15, type: 3}
@@ -93791,6 +93861,7 @@ MonoBehaviour:
   hitEffect: {fileID: 304571932532508399, guid: 241ac9bbbf5fe24489f33f8c8dd906b1, type: 3}
   normalHitEffect: {fileID: 100002, guid: 99c73c92ac40473459640b165473206f, type: 3}
   playerController: {fileID: 1776749265}
+  cameraEffects: {fileID: 963194231}
   shootingMask:
     serializedVersion: 2
     m_Bits: 1
@@ -93803,7 +93874,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489657755512085510}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_L_Finger51
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93819,7 +93890,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7489557512249336852}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: BSP_rig_R_Finger4Nub
   m_TagString: Untagged
   m_Icon: {fileID: 0}

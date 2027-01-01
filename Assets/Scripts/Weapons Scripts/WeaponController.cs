@@ -35,9 +35,12 @@ public class WeaponController : MonoBehaviour
     Animator animator;
     [SerializeField] PlayerController playerController;
 
+    [SerializeField] CameraEffects cameraEffects;
+
     [SerializeField] LayerMask shootingMask;
 
     private bool aiming;
+
 
     void Start()
     {
@@ -132,6 +135,9 @@ public class WeaponController : MonoBehaviour
     void Shoot()
     {
         currentBullets--;
+
+        cameraEffects.AddRecoil();
+
         if (muzzleFlash)
         {
             muzzleFlash.Play();
