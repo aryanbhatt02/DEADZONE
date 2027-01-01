@@ -4,8 +4,8 @@ using Random = UnityEngine.Random;
 
 public class GunShoot : MonoBehaviour {
 
-	public float fireRate = 0.25f;										// Number in seconds which controls how often the player can fire
-	public float weaponRange = 20f;										// Distance in Unity units over which the player can fire
+	public float fireRate = 0.25f;										
+	public float weaponRange = 20f;										
 
 	public Transform gunEnd;
 	public ParticleSystem muzzleFlash;

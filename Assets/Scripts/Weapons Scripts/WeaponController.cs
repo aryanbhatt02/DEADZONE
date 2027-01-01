@@ -157,17 +157,17 @@ public class WeaponController : MonoBehaviour
         }
 
         RaycastHit hit;
-        if(Physics.Raycast(playerCamera.position, playerCamera.forward, out hit, bulletRange, shootingMask))
+        if (Physics.Raycast(playerCamera.position, playerCamera.forward, out hit, bulletRange, shootingMask))
         {
             Debug.Log("Hit: " + hit.collider.name);
 
             ZombieAI z = hit.collider.GetComponent<ZombieAI>();
 
-            if(z != null)
+            if (z != null)
             {
                 Debug.Log("Zombie Hit");
                 z.TakeDamage(weaponDamage);
-                Instantiate(hitEffect, hit.point, Quaternion.LookRotation(hit.normal));                
+                Instantiate(hitEffect, hit.point, Quaternion.LookRotation(hit.normal));
             }
             else
             {
@@ -186,5 +186,5 @@ public class WeaponController : MonoBehaviour
     private void HandleAim(InputAction.CallbackContext context)
     {
         aiming = context.performed;
-    }    
+    }
 }
